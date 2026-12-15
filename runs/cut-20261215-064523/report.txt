@@ -1,0 +1,61 @@
+choice = picks the right one of the two partner words (chance 0.50)
+top1 = that word is the most likely next token over the whole vocabulary
+swap rows count the DONOR item as right: above 0.50 means the copied positions carried it
+
+kind/stretch/order/access          choice [95%]          top1   margin
+word/text/remember/open            1.00 [1.00, 1.00]   0.31   +24.76
+word/text/remember/cut             0.56 [0.50, 0.62]   0.00   +0.30
+word/text/remember/sealed          0.50 [0.50, 0.50]   0.00   +0.00
+word/text/remember/swap-all        0.56 [0.50, 0.62]   0.00   +0.30
+word/text/remember/swap-low        0.44 [0.38, 0.48]   0.00   -0.25
+word/text/remember/swap-mid        0.43 [0.34, 0.50]   0.00   -0.38
+word/text/remember/swap-high       0.56 [0.50, 0.62]   0.00   +0.30
+word/dots/remember/open            1.00 [1.00, 1.00]   1.00   +26.24
+word/dots/remember/cut             0.50 [0.50, 0.50]   0.00   +0.01
+word/dots/remember/sealed          0.50 [0.50, 0.50]   0.00   +0.00
+word/dots/remember/swap-all        0.50 [0.50, 0.50]   0.00   +0.01
+word/dots/remember/swap-low        0.50 [0.50, 0.50]   0.00   +0.01
+word/dots/remember/swap-mid        0.48 [0.44, 0.50]   0.00   -0.02
+word/dots/remember/swap-high       0.50 [0.50, 0.50]   0.00   +0.01
+word/text/nottold/open             1.00 [1.00, 1.00]   0.96   +28.20
+word/text/nottold/cut              0.62 [0.54, 0.72]   0.00   +0.46
+word/text/nottold/sealed           0.50 [0.50, 0.50]   0.00   +0.00
+word/text/nottold/swap-all         0.62 [0.55, 0.72]   0.00   +0.46
+word/text/nottold/swap-low         0.40 [0.31, 0.48]   0.00   -0.44
+word/text/nottold/swap-mid         0.40 [0.29, 0.48]   0.00   -0.48
+word/text/nottold/swap-high        0.61 [0.53, 0.71]   0.00   +0.51
+word/dots/nottold/open             1.00 [1.00, 1.00]   1.00   +19.91
+word/dots/nottold/cut              0.48 [0.44, 0.50]   0.00   +0.00
+word/dots/nottold/sealed           0.50 [0.50, 0.50]   0.00   +0.00
+word/dots/nottold/swap-all         0.48 [0.44, 0.50]   0.00   +0.00
+word/dots/nottold/swap-low         0.44 [0.33, 0.50]   0.00   -0.01
+word/dots/nottold/swap-mid         0.50 [0.50, 0.50]   0.00   -0.01
+word/dots/nottold/swap-high        0.52 [0.50, 0.56]   0.00   -0.01
+clue/text/remember/open            1.00 [1.00, 1.00]   0.29   +23.36
+clue/text/remember/cut             0.70 [0.60, 0.78]   0.00   +1.35
+clue/text/remember/sealed          0.51 [0.50, 0.53]   0.00   +0.14
+clue/text/remember/swap-all        0.69 [0.60, 0.77]   0.00   +1.34
+clue/text/remember/swap-low        0.33 [0.25, 0.41]   0.00   -1.15
+clue/text/remember/swap-mid        0.36 [0.27, 0.45]   0.00   -0.61
+clue/text/remember/swap-high       0.69 [0.60, 0.77]   0.00   +1.13
+clue/dots/remember/open            1.00 [1.00, 1.00]   0.50   +22.34
+clue/dots/remember/cut             0.50 [0.50, 0.50]   0.00   +0.01
+clue/dots/remember/sealed          0.50 [0.50, 0.50]   0.00   -0.01
+clue/dots/remember/swap-all        0.50 [0.50, 0.50]   0.00   +0.02
+clue/dots/remember/swap-low        0.52 [0.50, 0.56]   0.00   -0.01
+clue/dots/remember/swap-mid        0.50 [0.50, 0.50]   0.00   +0.01
+clue/dots/remember/swap-high       0.50 [0.50, 0.50]   0.00   +0.02
+clue/text/nottold/open             1.00 [1.00, 1.00]   0.02   +18.52
+clue/text/nottold/cut              0.62 [0.54, 0.71]   0.00   +0.76
+clue/text/nottold/sealed           0.51 [0.47, 0.56]   0.00   -0.02
+clue/text/nottold/swap-all         0.64 [0.55, 0.73]   0.00   +0.76
+clue/text/nottold/swap-low         0.35 [0.29, 0.42]   0.00   -0.52
+clue/text/nottold/swap-mid         0.43 [0.31, 0.52]   0.00   -0.44
+clue/text/nottold/swap-high        0.69 [0.60, 0.79]   0.00   +0.75
+clue/dots/nottold/open             1.00 [1.00, 1.00]   0.38   +17.48
+clue/dots/nottold/cut              0.50 [0.50, 0.50]   0.00   -0.00
+clue/dots/nottold/sealed           0.50 [0.50, 0.50]   0.00   +0.01
+clue/dots/nottold/swap-all         0.50 [0.50, 0.50]   0.00   +0.00
+clue/dots/nottold/swap-low         0.50 [0.50, 0.50]   0.00   -0.01
+clue/dots/nottold/swap-mid         0.52 [0.50, 0.56]   0.00   +0.02
+clue/dots/nottold/swap-high        0.48 [0.44, 0.50]   0.00   +0.01
