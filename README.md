@@ -9,7 +9,7 @@ No steering vectors, no weight updates, no training.
 
 With two clues in the prompt and one of them to be remembered, cutting the answer off from the prompt leaves a faint preference for the chosen word. It appeared in all 8 sentences. It is about 4% of the strength Qwen has when it can see the prompt, and Qwen never actually says the word.
 
-## The three experiments
+## The experiments
 
 ### 1. Reading the workspace (`run.py`)
 
@@ -51,6 +51,22 @@ Pass mark, written into the script before the run: clue `steer` under cut positi
 
 Intervals are bootstraps over word pairs. All sentences use the same 24 words.
 
+### 4. Hand the trace back (`carry.py`)
+
+Line still cut. The trace is this prompt's copied-position state minus the average over the other 11 word pairs. It is either turned up in place (`loud`), or averaged into one vector and added at the question (`slot`, block 2n/3). Setting picked on sentences 1-4, judged on 5-8.
+
+| Sentences 5-8 | choice | named word is top token |
+|---|---|---|
+| plain cut | 0.59 | 0.0% |
+| loud-2 | 0.61 | 1.0% |
+| **slot-16 (picked)** | **0.69** [0.63, 0.75] | 0.5% |
+| slot-64 | 0.67 | 0.0% |
+
+- **Met:** better than the plain cut in all 4 judging sentences.
+- **Not met:** a usable memory needed choice of at least 0.75 and the word said in at least 10% of trials.
+- One averaged vector at the question worked better than turning the trace up where it was. Turned up further, both break the output.
+- For scale: even with the whole prompt visible, the exact word is Qwen's top token in only 111 of 384 clue trials (it often says a word from the clue instead).
+
 ## What this does not show
 
 - **Not deliberate holding for later.** What the copied positions carry depends on the instruction. This does not show that Qwen does it *in order to* answer later; it can normally look back, so it has no need to. It may be a by-product of attending to the named clue while copying.
@@ -63,17 +79,18 @@ Intervals are bootstraps over word pairs. All sentences use the same 24 words.
 - Does the trace grow if the prompt says the answer cannot be looked up later?
 - Does it grow with model size?
 - Which attention heads move it into the copied positions?
-- Can the faint trace be read out and handed back, as an external memory, so Qwen can use what it does not hold strongly enough on its own?
+- Can a small learned translator from the trace to the question do better than the fixed recipe in `carry.py`, on words it never saw?
 
 ## Running cut.py and choose.py
 
     python -m unittest -v
     python -u cut.py --texts 4
     python -u choose.py
+    python -u carry.py
 
 Results land in `runs/cut-<time>` and `runs/choose-<time>`; read `report.txt`.
 
-`run.py` was built with ChatGPT; `cut.py`, `choose.py` and this write-up with Claude.
+`run.py` was built with ChatGPT; `cut.py`, `choose.py`, `carry.py` and this write-up with Claude.
 
 # Experiment 1 in detail (`run.py`)
 
