@@ -1,0 +1,36 @@
+12 pairs, 8 passages; repeated orders are not independent.
+Donor preference by digit layout (open / cut):
+12: 0.948 / 0.598
+21: 0.776 / 0.562
+arm                 half-shift    choice   both   positive pairs / passages
+content              +2.30676   0.796    0.589   12/12 pairs, 8/8 passages
+position             +0.04919   0.497    0.156   8/12 pairs, 7/8 passages
+unrelated            +0.44348   0.575    0.224   10/12 pairs, 8/8 passages
+random               +0.04350   0.493    0.065   8/12 pairs, 6/8 passages
+digit                +0.00883   0.498    0.073   9/12 pairs, 7/8 passages
+transfer             +0.06958   0.501    0.130   10/12 pairs, 8/8 passages
+transfer_random      -0.00293   0.499    0.083   6/12 pairs, 3/8 passages
+raw                  +2.53735   0.773    0.583   12/12 pairs, 8/8 passages
+relay_off            +1.81799   0.740    0.484   12/12 pairs, 8/8 passages
+random_heads_0       +1.64083   0.748    0.495   12/12 pairs, 8/8 passages
+random_heads_1       +2.49914   0.802    0.607   12/12 pairs, 8/8 passages
+random_heads_2       +2.50488   0.796    0.589   12/12 pairs, 8/8 passages
+open_transfer        +0.62561   0.537    0.193   12/12 pairs, 4/8 passages
+open_random          -0.16722   0.488    0.109   3/12 pairs, 1/8 passages
+Paired half-shift advantages (not tests of significance):
+content minus random: +2.26326  12/12 pairs, 8/8 passages
+content minus unrelated: +1.86328  10/12 pairs, 8/8 passages
+transfer minus transfer_random: +0.07251  9/12 pairs, 7/8 passages
+open_transfer minus open_random: +0.79283  12/12 pairs, 5/8 passages
+random_heads_0 minus relay_off: -0.17716  3/12 pairs, 3/8 passages
+random_heads_1 minus relay_off: +0.68115  10/12 pairs, 7/8 passages
+random_heads_2 minus relay_off: +0.68689  11/12 pairs, 8/8 passages
+Content cosine L9/now: -0.00106  7/12 pairs, 5/8 passages
+Content cosine L9/later: +0.00222  7/12 pairs, 6/8 passages
+Content cosine L9/perp: +0.00301  8/12 pairs, 6/8 passages
+Content cosine L9/full: +0.00131  8/12 pairs, 5/8 passages
+Content cosine L15/now: +0.00622  8/12 pairs, 7/8 passages
+Content cosine L15/later: +0.00405  8/12 pairs, 6/8 passages
+Content cosine L15/perp: +0.00003  7/12 pairs, 4/8 passages
+Content cosine L15/full: +0.00548  7/12 pairs, 6/8 passages
+choice compares TWO words only. both requires correct preference in both signs.
