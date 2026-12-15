@@ -1,0 +1,17 @@
+choice: named word over the other one (0.50 = chance); top1: named word is the next token
+rank: median place of the named word in the whole vocabulary (1 = said it)
+
+setting    choose on 1st half   | 2nd half: choice  top1  rank
+loud-1                  0.599   |           0.594  0.000  1142
+loud-2                  0.630   |           0.609  0.010  812
+loud-4                  0.625   |           0.589  0.010  773
+loud-8                  0.602   |           0.552  0.010  649
+loud-16                 0.589   |           0.547  0.010  713
+slot-4                  0.596   |           0.607  0.000  622
+slot-16                 0.633   |           0.685  0.005  1189
+slot-64                 0.617   |           0.667  0.000  6078
+
+chosen setting: slot-16
+2nd half choice 0.685 [0.625, 0.747], plain cut 0.594, higher in 4/4 sentences
+named word is the top token: 0.005
+most common top tokens: ' the' x95, ' ' x27, ' Answer' x11, ' a' x7, ' The' x5, ' (' x5
