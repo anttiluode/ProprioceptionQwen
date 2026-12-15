@@ -1,7 +1,81 @@
 # ProprioceptionQwen
 
-Can frozen Qwen3-1.7B change what its workspace represents while the visible words stay fixed?
-This first experiment **reads** the model. It never writes a steering vector, updates weights or gives the model a score during the copy.
+Can a frozen Qwen3-1.7B control what it keeps inside while the visible words stay fixed?
+No steering vectors, no weight updates, no training.
+
+## Short answer (15 December 2026)
+
+**Mostly it looks things up when asked, and keeps very little. What little it keeps does follow which clue it was told to remember.**
+
+With two clues in the prompt and one of them to be remembered, cutting the answer off from the prompt leaves a faint preference for the chosen word. It appeared in all 8 sentences. It is about 4% of the strength Qwen has when it can see the prompt, and Qwen never actually says the word.
+
+## The three experiments
+
+### 1. Reading the workspace (`run.py`)
+
+Offset-lens readouts while Qwen copies a passage (8 word pairs, 2 passages).
+
+- Asked for the word afterwards: 64/64 correct, against 0/64 for the "just listed" control. The word was still in the prompt to look up.
+- "Keep it in mind" did not raise the word's direction at block 15 (LATER-perp, keep minus listed: -0.0047; release minus listed: -0.0008, interval spans zero). "Ignore it" raised NOW slightly above listed (+0.0085).
+- Labelled-example neurofeedback: true labels did no better than shuffled ones.
+
+The lens reads one direction per word, so a null here does not show that nothing is held.
+
+### 2. Cut the line back (`cut.py`)
+
+An attention mask stops the question and answer from seeing the prompt. The copied text still can.
+
+- `open` picked the right word of two in every trial. `cut` fell to 0.56 (words) and 0.69 (clues), and the right word was never the top token. `sealed` was at chance.
+- With dots instead of sentences, essentially nothing got through (0.48-0.50).
+- The trace is small but item-specific: swapping the item moved the score the right way in most word pairs.
+- "Remember" versus "background only" on clues: the margin was higher in 3 of 4 sentences (-0.32, +2.69, +1.75, +0.73). The two prompts differed in wording, which led to experiment 3.
+
+The transplant rows in this run add little. `swap-all` equals `cut` by construction, because under the cut the copied positions are the only route. `swap-low` and `swap-mid` are overwritten by later layers that still see the prompt.
+
+### 3. Choose what to carry (`choose.py`)
+
+Two clues in the same prompt; "remember what clue 1 describes" or "clue 2". The prompts differ by one token. Word order is swapped and averaged. 12 word pairs, 8 sentences.
+
+`steer` = margin(word1 - word2 | remember 1) - margin(word1 - word2 | remember 2). Positive means the leak follows the instruction.
+
+Pass mark, written into the script before the run: clue `steer` under cut positive in at least 7 of 8 sentences.
+
+| | open | cut | sealed |
+|---|---|---|---|
+| Clue: steer (logits) | +32.2 | **+1.27** [0.95, 1.59] | 0 exactly |
+| Clue: picks the chosen word | 0.94 | 0.60 [0.56, 0.64] | 0.50 |
+| Word: steer (logits) | +54.2 | +0.10 [0.06, 0.14] | 0 exactly |
+| Word: picks the chosen word | 1.00 | 0.51 | 0.50 |
+
+**Clues passed: 8 of 8 sentences** (per sentence +0.27 to +2.38), and all 12 word pairs. Words: 5 of 8, and a tiny effect.
+
+Intervals are bootstraps over word pairs. All sentences use the same 24 words.
+
+## What this does not show
+
+- **Not deliberate holding for later.** What the copied positions carry depends on the instruction. This does not show that Qwen does it *in order to* answer later; it can normally look back, so it has no need to. It may be a by-product of attending to the named clue while copying.
+- **Not a usable memory.** Under the cut the top token is usually " the" or a fragment of the passage, never a reliable answer. The effect shows only in the logits.
+- **Why clues more than words** is a guess: a clue needs a word to be worked out, and a written word does not.
+- One model (1.7B), teacher-forced copying, English, 24 words.
+
+## Next questions
+
+- Does the trace grow if the prompt says the answer cannot be looked up later?
+- Does it grow with model size?
+- Which attention heads move it into the copied positions?
+- Can the faint trace be read out and handed back, as an external memory, so Qwen can use what it does not hold strongly enough on its own?
+
+## Running cut.py and choose.py
+
+    python -m unittest -v
+    python -u cut.py --texts 4
+    python -u choose.py
+
+Results land in `runs/cut-<time>` and `runs/choose-<time>`; read `report.txt`.
+
+`run.py` was built with ChatGPT; `cut.py`, `choose.py` and this write-up with Claude.
+
+# Experiment 1 in detail (`run.py`)
 
 ## Windows / RTX 3060
 
