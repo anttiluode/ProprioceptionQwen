@@ -1,7 +1,9 @@
 # ProprioceptionQwen
 
 Can a frozen Qwen3-1.7B control what it keeps inside while the visible words stay fixed?
-No steering vectors, no weight updates, no training.
+No weight updates or training. The carry and selection experiments intervene on activations.
+
+**Next experiment:** [Selection transfer](SELECTION.md) — does reversing a vector switch the concept, and can the selection rule travel to another pair? Run `python3.13 -u selection.py`.
 
 ## Short answer (15 December 2026)
 
