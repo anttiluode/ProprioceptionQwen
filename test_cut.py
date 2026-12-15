@@ -8,7 +8,7 @@ class TinyTokenizer:
         if s.startswith(' ') and s[1:].isalpha():      # items are single tokens
             return [130+sum(s.encode())%100]
         return list(s.encode())
-    def decode(self,x): return bytes(x).decode()
+    def decode(self,x): return bytes(x).decode(errors='replace')
     def apply_chat_template(self,turns,**kwargs): return [1]+list(turns[0]['content'].encode())+[2,3]
 
 class Cut(unittest.TestCase):
